@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مؤسسة المودة — الحكاية الكاملة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ============================================================
+   LIGHT GLASSMORPHISM THEME - WAMEEZ UPGRADE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  /* New Color Palette */
+  --deep-pink: #4a0e2e;
+  --light-pink: #7a194b;
+  --gold: #d4af37;
+  --gold-light: #e8c96a;
+  --cream: #fdfbf7;
+  --cream-dark: #f2ead3;
+  --text-main: #331525;
+  --text-muted: #664455;
+  
+  /* Glass Variables */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(212, 175, 55, 0.4);
+  --glass-shadow: 0 20px 40px -10px rgba(74, 14, 46, 0.12);
+}
+
+html,body{height:100%;overflow:hidden;background:var(--cream)}
+
+body{
+  font-family:'Cairo',sans-serif;
+  color:var(--text-main);
+  cursor:none;
+}
+
+/* Custom cursor with gold glow */
+#cursor{
+  position:fixed;width:10px;height:10px;border-radius:50%;
+  background:var(--deep-pink);pointer-events:none;z-index:99999;
+  transform:translate(-50%,-50%);transition:transform .1s,opacity .3s;
+  box-shadow: 0 0 15px var(--deep-pink);
+}
+#cursor-ring{
+  position:fixed;width:44px;height:44px;border-radius:50%;
+  border:1.5px solid rgba(212, 175, 55, 0.8);pointer-events:none;z-index:99998;
+  transform:translate(-50%,-50%);transition:all .12s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+/* Cinematic bars - Deep Pink */
+#bars-top,#bars-bot{
+  position:fixed;left:0;right:0;z-index:9980;pointer-events:none;
+  background:var(--deep-pink);
+  box-shadow: 0 0 30px rgba(74, 14, 46, 0.5);
+  transition:height .9s cubic-bezier(.65,0,.05,1);
+}
+#bars-top{top:0;height:60px}
+#bars-bot{bottom:0;height:60px}
+body.wide-bars #bars-top,body.wide-bars #bars-bot{height:110px}
+
+/* MAIN STAGE & ANIMATED BACKGROUND */
+#stage{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  overflow:hidden;
+}
+
+.background-animated {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, var(--cream) 100%);
+}
+.bubble {
+  position: absolute; border-radius: 50%; background: rgba(212, 175, 55, 0.15);
+  animation: float 15s infinite ease-in-out alternate; filter: blur(20px);
+}
+@keyframes float {
+  0% { transform: translateY(0) translateX(0) scale(1); }
+  100% { transform: translateY(-100px) translateX(50px) scale(1.2); }
+}
+
+#bg-layer{
+  position:absolute;inset:0;
+  transition:background 1.5s ease;
+  opacity: 0.6; /* Let bubbles show through */
+}
+
+/* SLIDE CONTAINER */
+#slides-wrap{
+  position:relative;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.slide{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:80px 60px;
+  opacity:0;pointer-events:none;
+  transition:opacity .1s;
+}
+.slide.active{opacity:1;pointer-events:all}
+
+/* CHAPTER TAG */
+.chapter-tag{
+  display:inline-block;
+  font-family:'Amiri',serif;
+  font-size:.95rem;letter-spacing:6px;
+  color:var(--light-pink);
+  font-weight: bold;
+  opacity:1;
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+  padding-bottom:.5rem;
+  position: relative;
+}
+.chapter-tag::after {
+  content:''; position:absolute; bottom:0; left:20%; right:20%; height:1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* SLIDE TITLE */
+.slide-title{
+  font-family:'Amiri',serif;
+  font-size:clamp(2.5rem,5.5vw,5rem);
+  font-weight:700;
+  line-height:1.2;
+  color:var(--deep-pink);
+  margin-bottom:1.8rem;
+  text-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+}
+.slide-title .gold, .hero-title{
+  background: linear-gradient(to right, var(--deep-pink), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 5px rgba(212, 175, 55, 0.3));
+}
+.slide-title .red-word{
+  background: linear-gradient(to right, #ff4d4d, var(--deep-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* BODY TEXT */
+.slide-body{
+  font-size:clamp(1rem,1.9vw,1.3rem);
+  line-height:2.2;
+  color:var(--text-muted);
+  max-width:750px;
+  font-weight: 600;
+}
+
+/* BEFORE/AFTER SPLIT - Glassmorphism */
+.before-after{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;width:100%;max-width:950px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  border-radius:1.5rem;
+  overflow:hidden;
+  box-shadow: var(--glass-shadow);
+}
+.ba-col{padding:3rem 2.5rem;position:relative}
+.ba-col.before{
+  background:linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, transparent 100%);
+  border-right:1px solid rgba(212, 175, 55, 0.2);
+}
+.ba-col.after{
+  background:linear-gradient(135deg, rgba(74, 222, 128, 0.1) 0%, transparent 100%);
+}
+.ba-label{
+  font-size:.85rem;letter-spacing:6px;
+  margin-bottom:1.5rem;
+  font-weight:700;
+}
+.ba-col.before .ba-label{color:#c92a2a}
+.ba-col.after .ba-label{color:#2b8a3e}
+.ba-title{
+  font-family:'Amiri',serif;
+  font-size:1.8rem;margin-bottom:1.2rem;
+  color:var(--deep-pink);
+}
+.ba-list{list-style:none}
+.ba-list li{
+  font-size:1rem;color:var(--text-muted);
+  padding:.7rem 0;
+  border-bottom:1px solid rgba(74, 14, 46, 0.05);
+  display:flex;align-items:flex-start;gap:.8rem;
+  transition: transform 0.3s ease;
+  font-weight: 600;
+}
+.ba-list li:hover { transform: translateX(-5px); color: var(--deep-pink); }
+.ba-list li::before{
+  content:'';width:8px;height:8px;border-radius:50%;
+  margin-top:.55rem;flex-shrink:0;
+}
+.ba-col.before .ba-list li::before{background:#c92a2a; box-shadow: 0 0 10px #c92a2a}
+.ba-col.after .ba-list li::before{background:#2b8a3e; box-shadow: 0 0 10px #2b8a3e}
+.ba-divide{
+  position:absolute;top:0;bottom:0;left:50%;width:1.5px;
+  background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+  pointer-events:none;
+}
+
+/* FEATURE CARDS - Glassmorphism & Hover lift */
+.features-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;width:100%;max-width:1050px;
+}
+.feat-card{
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  border-top: 3px solid var(--gold);
+  padding:2rem 1.8rem;
+  border-radius:1.5rem;
+  transition:all .4s cubic-bezier(0.16, 1, 0.3, 1);
+  position:relative;overflow:hidden;
+  box-shadow: var(--glass-shadow);
+}
+.feat-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(212, 175, 55,.1) 0%,transparent 100%);
+  opacity:0;transition:opacity .5s;
+}
+.feat-card:hover{
+  border-color:var(--deep-pink);
+  transform: translateY(-8px);
+  box-shadow: 0 30px 50px -15px rgba(212, 175, 55, 0.3);
+}
+.feat-card:hover::before{opacity:1}
+.feat-icon{
+  font-size:2.5rem;margin-bottom:1.2rem;
+  display:block; color: var(--gold);
+  text-shadow: 0 4px 10px rgba(212, 175, 55, 0.4);
+}
+.feat-title{
+  font-family:'Amiri',serif;font-size:1.4rem;
+  color:var(--deep-pink);margin-bottom:.8rem; font-weight: bold;
+}
+.feat-desc{font-size:.95rem;color:var(--text-muted);line-height:1.9; font-weight: 600;}
+
+/* COLLEGES STATS GRID */
+.colleges-wrapper{
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; width: 100%; max-width: 1150px; margin-top: 1rem;
+}
+.college-card{
+  background: var(--glass-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border); border-top: 3px solid var(--deep-pink);
+  border-radius: 1.5rem; padding: 1.8rem; width: calc(33.333% - 1rem); min-width: 290px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s;
+  box-shadow: var(--glass-shadow); position: relative; overflow: hidden;
+}
+.college-card:hover{
+  transform: translateY(-6px); border-color: var(--gold);
+  box-shadow: 0 30px 50px -15px rgba(212, 175, 55, 0.3);
+}
+.cc-header{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
+.cc-title{ font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--deep-pink); font-weight: bold; }
+.cc-total{ text-align: center; }
+.cc-total-num{ font-size: 2rem; font-family: 'Amiri', serif; color: var(--gold); text-shadow: 0 2px 5px rgba(212, 175, 55, 0.3); line-height: 1; font-weight: bold;}
+.cc-total-lbl{ font-size: 0.7rem; color: var(--text-muted); display: block; font-family: 'Cairo', sans-serif; letter-spacing: 2px; margin-top: 4px; font-weight: bold;}
+.cc-gender{ display: flex; gap: 0.5rem; background: rgba(212, 175, 55, 0.08); padding: 0.8rem; border-radius: 10px; margin-bottom: 1.2rem; border: 1px solid rgba(212, 175, 55, 0.2); }
+.cc-g-item{ flex: 1; text-align: center; font-size: 0.85rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 2px; font-weight: bold;}
+.cc-g-item strong{ color: var(--deep-pink); font-size: 1.2rem; font-family: 'Amiri', serif; line-height: 1;}
+.cc-details{ display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.cc-d-item{ display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--text-muted); border-bottom: 1px solid rgba(74, 14, 46, 0.08); padding-bottom: 0.5rem; font-weight: 600;}
+.cc-d-item b{ color: var(--deep-pink); font-family: 'Amiri', serif; font-size: 1.1rem; }
+
+/* FINANCIAL SYSTEM CLASSES */
+.fin-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-bottom: 2rem; }
+.fin-stat { background: var(--glass-bg); backdrop-filter: blur(15px); border: 1px solid var(--glass-border); padding: 1.5rem; border-radius: 1.2rem; text-align: center; transition: all 0.3s; box-shadow: var(--glass-shadow);}
+.fin-stat:hover { transform: translateY(-5px); border-color: var(--deep-pink); box-shadow: 0 20px 30px -10px rgba(212, 175, 55, 0.3); }
+.fin-stat .icon { font-size: 2.2rem; margin-bottom: 0.8rem; display: block;}
+.fin-stat:nth-child(1) .icon { color: #2b8a3e; } 
+.fin-stat:nth-child(2) .icon { color: #c92a2a; } 
+.fin-stat:nth-child(3) .icon { color: var(--deep-pink); } 
+.fin-stat:nth-child(4) .icon { color: var(--gold); } 
+.fin-stat .lbl { font-size: 0.95rem; color: var(--deep-pink); font-family: 'Amiri', serif; font-weight: bold;}
+.fin-stat .sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; display: block; font-family: 'Cairo', sans-serif; font-weight: bold;}
+
+.fin-panels { display:grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.fin-panel { background: var(--glass-bg); backdrop-filter: blur(15px); border: 1px solid var(--glass-border); padding: 2rem; border-radius: 1.5rem; box-shadow: var(--glass-shadow); position: relative; overflow: hidden;}
+.fin-panel::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background: linear-gradient(90deg, transparent, var(--deep-pink), transparent); }
+.fin-panel-title { font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--deep-pink); margin-bottom: 1.5rem; text-align: center; font-weight: bold;}
+
+/* Financial Feature List */
+.fin-list { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
+.fin-list li { display: flex; align-items: flex-start; gap: 1rem; }
+.fin-list .fl-icon { background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.4); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; color: var(--deep-pink); }
+.fin-list .fl-content strong { color: var(--deep-pink); font-size: 1rem; display: block; margin-bottom: 0.2rem; }
+.fin-list .fl-content span { color: var(--text-muted); font-size: 0.85rem; line-height: 1.6; display: block; font-weight: 600;}
+
+/* Financial Timeline (Workflow) */
+.fin-timeline { position: relative; padding-right: 1.5rem; }
+.fin-timeline::before { content: ''; position: absolute; top: 5px; bottom: 5px; right: 6px; width: 2px; background: linear-gradient(to bottom, var(--gold), rgba(212, 175, 55, 0.1)); }
+.fin-step { position: relative; margin-bottom: 1.5rem; }
+.fin-step:last-child { margin-bottom: 0; }
+.fin-step::before { content: ''; position: absolute; top: 4px; right: -1.5rem; width: 14px; height: 14px; border-radius: 50%; background: var(--cream); border: 2px solid var(--deep-pink); z-index: 1; transform: translateX(50%); }
+.fin-step strong { color: var(--deep-pink); font-size: 1rem; display: block; margin-bottom: 0.3rem; font-family: 'Amiri', serif; font-weight: bold;}
+.fin-step span { color: var(--text-muted); font-size: 0.85rem; line-height: 1.6; display: block; font-weight: 600;}
+
+/* BIG STAT */
+.stats-row{
+  display:flex;gap:5rem;align-items:flex-end;
+  justify-content:center;flex-wrap:wrap;
+}
+.stat-block{text-align:center; transition: transform 0.4s;}
+.stat-block:hover { transform: scale(1.05); }
+.stat-num{
+  font-family:'Amiri',serif;
+  font-size:clamp(3.5rem,8vw,7rem);
+  background: linear-gradient(to right, var(--deep-pink), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display:block;line-height:1;
+  filter: drop-shadow(0 4px 10px rgba(212, 175, 55, 0.3));
+}
+.stat-label{
+  font-size:.9rem;letter-spacing:4px;
+  color:var(--text-muted);margin-top:1rem;
+  font-weight: 700;
+}
+
+/* QUOTE SLIDE */
+.big-quote{
+  font-family:'Amiri',serif;
+  font-size:clamp(1.6rem,3.5vw,2.8rem);
+  line-height:1.9;
+  color:var(--deep-pink);
+  text-align:center;
+  max-width:900px;
+  position:relative;
+  padding:3.5rem;
+  font-weight: bold;
+}
+.big-quote::before,.big-quote::after{
+  content:'"';
+  font-size:10rem;line-height:0;
+  color:rgba(212, 175, 55, 0.3);
+  position:absolute;
+}
+.big-quote::before{top:4rem;right:-2rem}
+.big-quote::after{bottom:-1rem;left:-2rem;transform:rotate(180deg)}
+.quote-src{
+  font-size:.95rem;letter-spacing:4px;
+  color:var(--light-pink);margin-top:2.5rem;
+  font-family: 'Cairo', sans-serif;
+  font-weight: bold;
+}
+
+/* HERO SLIDE */
+.hero-content{text-align:center;max-width:900px}
+.hero-eyebrow{
+  font-size:.85rem;letter-spacing:8px;
+  color:var(--light-pink);font-weight: bold;
+  margin-bottom:1.8rem;
+  text-transform: uppercase;
+}
+.hero-title{
+  font-weight:700;
+  line-height:1.15;
+  margin-bottom:2.5rem;
+}
+.hero-sub{
+  font-size:clamp(1.1rem,2.5vw,1.5rem);
+  color:var(--text-muted); font-weight: bold;
+  line-height:2.2;margin-bottom:3.5rem;
+}
+
+/* ORNAMENT */
+.ornament{
+  display:block;text-align:center;
+  color:var(--gold);
+  font-size:1.8rem;margin:1.5rem 0;
+  letter-spacing:10px;
+}
+
+/* CONTROLS - Glassmorphism Light */
+#controls{
+  position:fixed;bottom:85px;
+  right:45px;
+  z-index:9970;
+  display:flex;flex-direction:column;
+  gap:.8rem;
+}
+.ctrl-btn{
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(255, 255, 255, 0.8);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(212, 175, 55, 0.5);
+  color:var(--deep-pink);
+  cursor:pointer;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 15px rgba(74, 14, 46, 0.1);
+}
+.ctrl-btn:hover{
+  border-color:var(--deep-pink);
+  background: var(--deep-pink);
+  color: var(--cream);
+  transform: scale(1.1);
+}
+
+/* SLIDE COUNTER */
+#counter{
+  position:fixed;top:80px;left:50%;
+  transform:translateX(-50%);
+  z-index:9970;
+  color:var(--deep-pink);
+  font-weight: bold;
+  font-size:.8rem;letter-spacing:5px;
+  background:rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  padding:.4rem 1.2rem;border-radius:30px;
+  border:1px solid rgba(212, 175, 55, 0.4);
+  box-shadow: 0 4px 15px rgba(74, 14, 46, 0.1);
+}
+
+/* PROGRESS BAR */
+#progress{
+  position:fixed;bottom:0;left:0;right:0;
+  height:4px;background:rgba(212, 175, 55, 0.2);
+  z-index:9975;
+}
+#progress-fill{
+  height:100%;
+  background:linear-gradient(to right, var(--light-pink), var(--deep-pink));
+  transition:width .6s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 0 2px 2px 0;
+}
+
+/* NAV ARROWS - Glassmorphism Light */
+#nav-prev,#nav-next{
+  position:fixed;top:50%;
+  transform:translateY(-50%);
+  z-index:9970;
+  background:rgba(255, 255, 255, 0.7);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(212, 175, 55, 0.4);
+  color:var(--deep-pink);
+  width:56px;height:90px;
+  cursor:pointer;font-size:1.4rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 15px rgba(74, 14, 46, 0.1);
+}
+#nav-prev{right:0;border-radius:12px 0 0 12px;border-right:none}
+#nav-next{left:0;border-radius:0 12px 12px 0;border-left:none}
+#nav-prev:hover,#nav-next:hover{
+  background:var(--deep-pink);
+  color:var(--cream);
+  width: 64px;
+}
+
+/* TRANSITIONS (GSAP Style) */
+.slide-enter{animation:slideEnter 1s cubic-bezier(0.16,1,0.3,1) forwards}
+.slide-exit{animation:slideExit .6s cubic-bezier(0.5,0,0,1) forwards}
+@keyframes slideEnter{
+  from{opacity:0; transform:translateY(40px) scale(0.98)}
+  to{opacity:1; transform:translateY(0) scale(1)}
+}
+@keyframes slideExit{
+  from{opacity:1; transform:translateY(0) scale(1)}
+  to{opacity:0; transform:translateY(-40px) scale(1.02)}
+}
+
+/* INTRO OVERLAY */
+#intro-overlay{
+  position:fixed;inset:0;z-index:99990;
+  background:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:2.5rem;
+  transition:opacity 1.5s ease;
+}
+#intro-overlay.fade{opacity:0;pointer-events:none}
+.intro-logo{
+  font-family:'Amiri',serif;
+  font-size:4rem;
+  background: linear-gradient(to right, var(--deep-pink), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align:center;opacity:0;
+  animation:fadeUp 1.2s cubic-bezier(0.16,1,0.3,1) .3s forwards;
+}
+.intro-tagline{
+  font-size:.95rem;letter-spacing:6px;
+  color:var(--light-pink); font-weight: bold;
+  text-align:center;opacity:0;
+  animation:fadeUp 1.2s cubic-bezier(0.16,1,0.3,1) 0.8s forwards;
+}
+.intro-line{
+  width:120px;height:2px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity:0;animation:fadeUp 1.2s cubic-bezier(0.16,1,0.3,1) 1.2s forwards;
+}
+.intro-skip{
+  position:absolute;bottom:80px;right:50%;
+  transform:translateX(50%);
+  font-size:.8rem;letter-spacing:4px;
+  color:var(--deep-pink);cursor:pointer; font-weight: bold;
+  opacity:0;animation:fadeUp 1s ease 2s forwards;
+  border:1px solid rgba(212, 175, 55, 0.5);
+  background: rgba(255,255,255,0.5);
+  padding: 8px 20px; border-radius: 20px;
+  transition: all 0.3s;
+}
+.intro-skip:hover {
+  background: var(--deep-pink); color: var(--cream);
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* RESPONSIVE LAYOUTS & IN-SLIDE ELEMENTS */
+.two-col{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;width:100%;max-width:1100px;
+  align-items:start;
+}
+.section-tag{
+  font-size:.8rem;letter-spacing:5px;
+  color:var(--light-pink);margin-bottom:1.2rem;
+  text-transform: uppercase; font-weight: bold;
+}
+.body-sm{font-size:.95rem;line-height:2.1;color:var(--text-muted); font-weight: 600;}
+.divider{
+  width:60px;height:2px;
+  background:linear-gradient(90deg, var(--gold), transparent);
+  margin:1.5rem 0;
+}
+
+/* Platform 2026 Grid Upgrade */
+.platform-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  background:rgba(212, 175, 55, 0.3);
+  border:1px solid rgba(212, 175, 55, 0.4);
+  border-radius:1.5rem;overflow:hidden;
+  box-shadow: var(--glass-shadow);
+}
+.platform-cell {
+  background: rgba(255,255,255,0.8);
+  padding:2.5rem 2rem;text-align:center;
+  transition: background 0.3s, transform 0.3s;
+  backdrop-filter: blur(10px);
+}
+.platform-cell:hover { background: rgba(255,255,255,1); }
+
+/* Glow text */
+.glow{text-shadow:0 0 25px rgba(212, 175, 55, 0.4)}
+
+/* Scroll hint */
+.scroll-hint{
+  position:fixed;bottom:155px;left:50%;
+  transform:translateX(-50%);
+  font-size:.75rem;letter-spacing:4px;
+  color:var(--light-pink); font-weight: bold;
+  z-index:9960;
+  animation:blink 2.5s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ============================================================
+   VOICE PANEL - Light Glass UI
+   ============================================================ */
+#voice-panel{
+  position:fixed;bottom:80px;left:50%;transform:translateX(-50%);
+  z-index:9970;width:min(560px,92vw);
+  background:rgba(255, 255, 255, 0.85);
+  border:1px solid var(--glass-border);
+  border-radius:24px;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 15px 40px rgba(74, 14, 46, 0.15);
+  transition:border-color .5s, box-shadow .5s, transform .3s;
+  overflow:hidden;
+}
+#voice-panel:hover {
+    transform: translateX(-50%) translateY(-2px);
+    border-color: var(--deep-pink);
+}
+#voice-panel.speaking{
+  border-color:var(--deep-pink);
+  box-shadow: 0 15px 50px rgba(74, 14, 46, 0.2), 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+#vp-inner{
+  display:flex;align-items:center;gap:16px;
+  padding:14px 20px;
+}
+
+#vp-btn{
+  width:54px;height:54px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg, var(--deep-pink), var(--light-pink));
+  border:2px solid rgba(255,255,255,0.8);
+  color:var(--cream);font-size:1.2rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:0 6px 15px rgba(74, 14, 46, 0.3);
+  position:relative;overflow:hidden;
+}
+#vp-btn:hover{transform:scale(1.1); box-shadow:0 8px 20px rgba(74, 14, 46, 0.4)}
+#vp-btn.active{
+  background:linear-gradient(135deg, var(--gold), var(--gold-light));
+  color:var(--deep-pink);border-color:white;
+  box-shadow:0 0 20px rgba(212, 175, 55, 0.5);
+}
+#vp-btn.loading-spin{animation:spin 1s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#vp-middle{flex:1;min-width:0}
+#vp-label{
+  font-size:.7rem;letter-spacing:4px;
+  color:var(--deep-pink);margin-bottom:4px;
+  text-transform: uppercase; font-weight: bold;
+}
+#vp-status{
+  font-size:.85rem;color:var(--text-main);
+  margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-weight: bold;
+}
+#vp-bar-wrap{margin-bottom:6px}
+#vp-progress-bar{
+  height:4px;background:rgba(74, 14, 46, 0.1);
+  border-radius:4px;overflow:hidden;cursor:pointer;
+}
+#vp-progress-fill{
+  height:100%;width:0%;
+  background:linear-gradient(to right, var(--light-pink), var(--deep-pink));
+  border-radius:4px;transition:width .15s linear;
+}
+#vp-wave{display:block;width:100%;height:36px}
+
+#vp-right{
+  display:flex;flex-direction:column;gap:8px;align-items:center;flex-shrink:0;
+}
+#vp-speed,#vp-auto{
+  background:rgba(212, 175, 55, 0.1);
+  border:1px solid rgba(212, 175, 55, 0.4);
+  color:var(--deep-pink); font-weight: bold;
+  border-radius:20px;padding:4px 12px;
+  font-size:.75rem;cursor:pointer;
+  font-family:'Cairo',sans-serif;
+  transition:all .3s ease;white-space:nowrap;
+}
+#vp-speed:hover,#vp-auto:hover{
+  background:var(--deep-pink);
+  color:white; border-color: var(--deep-pink);
+}
+#vp-auto.on{background:var(--deep-pink);color:white; box-shadow: 0 4px 10px rgba(74, 14, 46, 0.3)}
+
+#vp-transcript{
+  max-height:0;overflow:hidden;
+  transition:max-height .6s cubic-bezier(0.16, 1, 0.3, 1), padding .6s ease;
+  font-size:.95rem;color:var(--text-muted); font-weight: 600;
+  line-height:2;direction:rtl;text-align:right;
+  padding:0 20px;
+}
+#vp-transcript.open{max-height:160px;padding:0 20px 16px}
+#vp-transcript .word{
+  display:inline;
+  transition:color .2s,text-shadow .2s, transform 0.2s;
+}
+#vp-transcript .word.lit{
+  color:var(--deep-pink);
+  text-shadow:0 0 10px rgba(212, 175, 55, 0.6);
+  font-weight: 800;
+}
+
+/* Voice selector popup */
+#voice-selector{
+  position:fixed;bottom:165px;left:50%;transform:translateX(-50%);
+  z-index:9971;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border:1px solid var(--glass-border);
+  border-radius:16px;padding:16px 20px;
+  min-width:280px;max-width:92vw;
+  display:none;
+  box-shadow: 0 15px 40px rgba(74, 14, 46, 0.15);
+}
+#voice-selector.open{display:block;animation:fadeUp .3s cubic-bezier(0.16,1,0.3,1)}
+#voice-selector h4{
+  font-size:.8rem;letter-spacing:4px;color:var(--deep-pink);
+  margin-bottom:12px; text-transform: uppercase; font-weight: bold;
+}
+.voice-option{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 0;border-bottom:1px solid rgba(74, 14, 46, 0.1);
+  cursor:pointer;transition:all .2s;
+}
+.voice-option:last-child{border-bottom:none}
+.voice-option:hover .vo-name{color:var(--deep-pink); transform: translateX(-4px);}
+.voice-option.selected .vo-dot{
+    background:var(--deep-pink);
+    box-shadow: 0 0 10px var(--deep-pink);
+}
+.vo-dot{width:10px;height:10px;border-radius:50%;background:rgba(212, 175, 55, 0.4);flex-shrink:0; transition: all 0.3s;}
+.vo-name{font-size:.9rem;color:var(--text-main); font-weight:bold; transition: transform 0.3s;}
+.vo-lang{font-size:.75rem;color:var(--text-muted);margin-right:auto}
+
+/* Light styling for in-slide elements */
+.light-badge {
+    background: rgba(255,255,255,0.8);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 1rem; border-radius: 12px; margin-bottom: 1rem;
+}
+</style>
+</head>
+<body class="wide-bars">
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Bars -->
+<div id="bars-top"></div>
+<div id="bars-bot"></div>
+
+<!-- Animated Bubbles Background -->
+<div class="background-animated" id="bg-bubbles"></div>
+
+<!-- Intro -->
+<div id="intro-overlay">
+  <div class="intro-logo">مؤسسة المودة</div>
+  <div class="intro-line"></div>
+  <div class="intro-tagline">الحكاية الكاملة · 2025 — 2026</div>
+  <button class="intro-skip" onclick="skipIntro()">ابدأ العرض ▶</button>
+</div>
+
+<!-- Progress -->
+<div id="progress"><div id="progress-fill" style="width:0%"></div></div>
+
+<!-- Counter -->
+<div id="counter">1 / 13</div>
+
+<!-- Nav -->
+<button id="nav-next" onclick="goPrev()">&#8592;</button>
+<button id="nav-prev" onclick="goNext()">&#8594;</button>
+
+<!-- Scroll hint -->
+<div class="scroll-hint">استخدم الأسهم للتنقل أو انتظر للتقدم التلقائي</div>
+
+<!-- Main stage -->
+<div id="stage">
+  <div id="bg-layer"></div>
+  <div id="slides-wrap">
+
+    <!-- SLIDE 0: HERO -->
+    <div class="slide active">
+      <div class="hero-content glass-card" style="padding: 4rem; border-radius: 2rem;">
+        <div class="hero-eyebrow">الحكاية الكاملة · الحصاد الرقمي</div>
+        <h1 class="hero-title">من غير منظم <br>إلى النظام</h1>
+        <p class="hero-sub">رحلة مؤسسة المودة التعليمية<br>نحو التحول الرقمي الشامل</p>
+        <span class="ornament">— ✦ —</span>
+        <p class="body-sm" style="max-width:550px;margin:0 auto">
+          كان الأمر يبدأ بورقة ومقعد... وينتهي بضياع البيانات وهدر الوقت.<br>
+          ثم جاء القرار — وتغيّر كل شيء.
+        </p>
+      </div>
+    </div>
+
+    <!-- SLIDE 1: BEFORE - THE PROBLEM -->
+    <div class="slide">
+      <div style="max-width:950px;width:100%">
+        <div class="chapter-tag">الفصل الأول</div>
+        <h2 class="slide-title">كان هناك <span class="red-word">مشكلة</span></h2>
+        <div class="slide-body" style="margin-bottom:2.8rem">
+          قبل عام واحد فقط، كانت الجامعة تعيش على الورق.<br>
+          الحضور يُسجَّل يدوياً، النتائج تضيع في أدراج، والأرشيف وغير منظم لا نهاية لها.
+        </div>
+        <div class="before-after">
+          <div class="ba-col before">
+            <div class="ba-label">▲ الواقع المُر · قبل</div>
+            <div class="ba-title">ما كان يحدث كل يوم</div>
+            <ul class="ba-list">
+              <li>سجلات حضور ورقية قابلة للضياع</li>
+              <li>أخطاء في احتساب رواتب المعلمين</li>
+              <li>لا شفافية في نتائج الطلاب</li>
+              <li>أرشيف غير منتظم وأوراق ناقصة</li>
+              <li>لا توثيق للمحاضرات المنعقدة</li>
+              <li>تواصل متقطع وغير رسمي</li>
+            </ul>
+          </div>
+          <div class="ba-col after">
+            <div class="ba-label">✓ الواقع الجديد · بعد</div>
+            <div class="ba-title">ما يحدث الآن فعلاً</div>
+            <ul class="ba-list">
+              <li>نظام رقمي بـ QR لا يُخطئ</li>
+              <li>احتساب دقيق للساعات والرواتب</li>
+              <li>بوابة نتائج شفافة ولحظية</li>
+              <li>أرشيف إلكتروني مرتب بالكامل</li>
+              <li>توثيق تلقائي لكل محاضرة</li>
+              <li>منصة تواصل أكاديمي آمنة</li>
+            </ul>
+          </div>
+          <div class="ba-divide"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: THE SYSTEM - ATTENDANCE -->
+    <div class="slide">
+      <div style="max-width:1050px;width:100%">
+        <div class="chapter-tag">الفصل الثاني</div>
+        <h2 class="slide-title">نظام الحضور <span class="gold">الذكي</span></h2>
+        <div class="features-grid">
+          <div class="feat-card">
+            <span class="feat-icon"><i class="fas fa-id-badge"></i></span>
+            <div class="feat-title">البطاقة الذكية</div>
+            <div class="feat-desc">بطاقة رقمية بـ QR ديناميكي مولَّد من الرقم الفريد — الطالب والموظف والمعلم، كل منهم يحمل مفتاحه في جيبه</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-icon"><i class="fas fa-stopwatch"></i></span>
+            <div class="feat-title">الدقة المطلقة</div>
+            <div class="feat-desc">مسح واحد عند الدخول يسجّل الوقت بالثانية. التأخر يُحسب بمقارنة وقت الحضور الفعلي بوقت بدء المحاضرة — لا مجال للجدل</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-icon"><i class="fas fa-chart-pie"></i></span>
+            <div class="feat-title">تقارير فورية</div>
+            <div class="feat-desc">في ثوانٍ: تقرير معلم، تقرير قسم كامل، تقرير طالب بعينه. كل البيانات حاضرة في أي وقت تحتاجها</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-icon"><i class="fas fa-university"></i></span>
+            <div class="feat-title">ثلاثة مسارات</div>
+            <div class="feat-desc">الطالب يُسجَّل بدخول المبنى. الموظف كذلك. أما المعلم فنظامه أدق — كل محاضرة تُوثَّق على حدة بزمانها ومكانها</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-icon"><i class="fas fa-coins"></i></span>
+            <div class="feat-title">العدالة المالية</div>
+            <div class="feat-desc">الساعات المنجزة فعلاً = الأجر المستحق. لا زيادة ولا نقصان. النظام يحمي حق المعلم ويحمي ميزانية المؤسسة معاً</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-icon"><i class="fas fa-calendar-alt"></i></span>
+            <div class="feat-title">الجدولة الأكاديمية</div>
+            <div class="feat-desc">كل مادة مرتبطة بأستاذها وقاعتها وتوقيتها الدقيق. البنية الأكاديمية كاملة في النظام — من المادة إلى القسم إلى الفصل</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: RESULTS PORTAL -->
+    <div class="slide">
+      <div class="two-col">
+        <div>
+          <div class="chapter-tag">الفصل الثالث</div>
+          <h2 class="slide-title">بوابة النتائج<br><span class="gold">الشفافة</span></h2>
+          <div class="divider"></div>
+          <div class="body-sm" style="margin-bottom:1.5rem">
+            كان الطالب يجري خلف الأستاذ لأسابيع ليعرف درجته.<br>
+            اليوم يدخل رقمه الجامعي ويرى كل شيء في ثوانٍ.
+          </div>
+          <div class="body-sm">
+            للإدارة: رفع ملفات Excel، مراجعة، تعديل يدوي عند الحاجة.<br>
+            صلاحية حجب النتيجة لمن لم يسدد التزاماته.<br>
+            للطالب: خطته الدراسية، درجاته الأبجدية — بلا وسيط.
+          </div>
+        </div>
+        <div>
+          <div style="background:var(--glass-bg);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border:1px solid var(--glass-border);border-radius:1.5rem;padding:2.5rem;box-shadow:var(--glass-shadow)">
+            <div class="section-tag">ما يرى الطالب</div>
+            <div class="light-badge" style="text-align: center;">
+              <div style="font-size:.85rem;color:var(--text-muted);letter-spacing:4px;margin-bottom:.5rem; font-weight:bold;">الرقم الجامعي</div>
+              <div style="font-family:'Amiri',serif;font-size:2.2rem;color:var(--deep-pink);font-weight:bold;">2024 / 1047</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+              <div style="background:rgba(255,255,255,0.9);border:1px solid rgba(43, 138, 62,.3);padding:1.2rem;border-radius:12px;text-align:center;">
+                <div style="font-size:2.2rem;font-family:'Amiri',serif;color:#2b8a3e; font-weight:bold;">A+</div>
+                <div style="font-size:.9rem;color:var(--text-muted);margin-top:.4rem; font-weight:bold;">الرياضيات</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.9);border:1px solid rgba(43, 138, 62,.3);padding:1.2rem;border-radius:12px;text-align:center;">
+                <div style="font-size:2.2rem;font-family:'Amiri',serif;color:#2b8a3e; font-weight:bold;">B</div>
+                <div style="font-size:.9rem;color:var(--text-muted);margin-top:.4rem; font-weight:bold;">الفيزياء</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.9);border:1px solid rgba(43, 138, 62,.3);padding:1.2rem;border-radius:12px;text-align:center;">
+                <div style="font-size:2.2rem;font-family:'Amiri',serif;color:#2b8a3e; font-weight:bold;">A</div>
+                <div style="font-size:.9rem;color:var(--text-muted);margin-top:.4rem; font-weight:bold;">البرمجة</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.9);border:1px solid rgba(43, 138, 62,.3);padding:1.2rem;border-radius:12px;text-align:center;">
+                <div style="font-size:2.2rem;font-family:'Amiri',serif;color:#2b8a3e; font-weight:bold;">A-</div>
+                <div style="font-size:.9rem;color:var(--text-muted);margin-top:.4rem; font-weight:bold;">الإحصاء</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: PLATFORM 2026 -->
+    <div class="slide">
+      <div style="max-width:950px;width:100%;text-align:center">
+        <div class="chapter-tag">الفصل الرابع · القفزة</div>
+        <h2 class="slide-title">المنصة الجامعية<br><span class="gold">الشاملة 2026</span></h2>
+        <p class="slide-body" style="margin:0 auto 3rem;max-width:650px">
+          من أنظمة متناثرة إلى سحابة واحدة.<br>
+          ثلاث مساحات عمل — ثلاثة عوالم في منصة واحدة.
+        </p>
+        <div class="platform-grid">
+          <div class="platform-cell">
+            <div style="font-size:3rem;margin-bottom:1.2rem; color:var(--deep-pink);"><i class="fas fa-university"></i></div>
+            <div style="font-family:'Amiri',serif;font-size:1.6rem;color:var(--deep-pink);margin-bottom:.8rem; font-weight:bold;">الإدارة</div>
+            <div class="body-sm">تحكم كامل، تقارير شاملة، إعدادات المؤسسة</div>
+          </div>
+          <div class="platform-cell" style="border-right:1px solid rgba(212, 175, 55,.3);border-left:1px solid rgba(212, 175, 55,.3)">
+            <div style="font-size:3rem;margin-bottom:1.2rem; color:var(--deep-pink);"><i class="fas fa-chalkboard-teacher"></i></div>
+            <div style="font-family:'Amiri',serif;font-size:1.6rem;color:var(--deep-pink);margin-bottom:.8rem; font-weight:bold;">المعلم</div>
+            <div class="body-sm">محاضراته، مذكراته، تقييماته — في مكان واحد</div>
+          </div>
+          <div class="platform-cell">
+            <div style="font-size:3rem;margin-bottom:1.2rem; color:var(--deep-pink);"><i class="fas fa-user-graduate"></i></div>
+            <div style="font-family:'Amiri',serif;font-size:1.6rem;color:var(--deep-pink);margin-bottom:.8rem; font-weight:bold;">الطالب</div>
+            <div class="body-sm">جدوله، نتائجه، بطاقته، مذكراته رقمياً</div>
+          </div>
+        </div>
+        <div style="margin-top:2.5rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap">
+          <div style="background:var(--glass-bg);border:1px solid var(--glass-border);padding:1rem 2rem;border-radius:30px;font-size:.9rem;color:var(--deep-pink); font-weight:bold;"><i class="fas fa-comments text-gold"></i> غرف دردشة أكاديمية</div>
+          <div style="background:var(--glass-bg);border:1px solid var(--glass-border);padding:1rem 2rem;border-radius:30px;font-size:.9rem;color:var(--deep-pink); font-weight:bold;"><i class="fas fa-bullhorn text-gold"></i> إعلانات رسمية</div>
+          <div style="background:var(--glass-bg);border:1px solid var(--glass-border);padding:1rem 2rem;border-radius:30px;font-size:.9rem;color:var(--deep-pink); font-weight:bold;"><i class="fas fa-mobile-alt text-gold"></i> بطاقة في الهاتف</div>
+          <div style="background:var(--glass-bg);border:1px solid var(--glass-border);padding:1rem 2rem;border-radius:30px;font-size:.9rem;color:var(--deep-pink); font-weight:bold;"><i class="fas fa-file-pdf text-gold"></i> مذكرات PDF</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: EXAMS OFFICE -->
+    <div class="slide">
+      <div class="two-col">
+        <div>
+          <div class="chapter-tag">الفصل الخامس</div>
+          <h2 class="slide-title">مكتب<br>الدراسة والامتحانات</h2>
+          <div class="divider"></div>
+          <div class="body-sm" style="margin-bottom:2rem">
+            خطة دراسية تفصيلية دقيقة وضعها المكتب من الصفر —<br>
+            مرحلة أولى وثانية، مفعَّلتان بنجاح.
+          </div>
+          <div style="background:var(--glass-bg);backdrop-filter:blur(15px);border:1px solid var(--glass-border);padding:2rem;border-radius:1.5rem;box-shadow:var(--glass-shadow)">
+            <div style="font-size:.85rem;letter-spacing:4px;color:var(--light-pink);margin-bottom:1.2rem;text-transform:uppercase; font-weight:bold;">مرونة الإعداد</div>
+            <div class="body-sm">
+              الامتحان يُعدّ إما من مدير المكتب مباشرة أو يُفوَّض لعضو هيئة التدريس —
+              حسب الاحتياج وبكل سلاسة.
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="background:var(--glass-bg);backdrop-filter:blur(15px);border:1px solid var(--glass-border);border-radius:1.5rem;overflow:hidden;box-shadow:var(--glass-shadow)">
+            <div style="padding:2rem;background:rgba(255,255,255,0.5);border-bottom:1px solid rgba(212, 175, 55, 0.2)">
+              <div style="font-family:'Amiri',serif;font-size:1.8rem;color:var(--deep-pink); font-weight:bold;">الخطة الدراسية</div>
+            </div>
+            <div style="padding:2rem">
+              <div style="display:flex;flex-direction:column;gap:1.5rem">
+                <div style="display:flex;align-items:center;gap:1.2rem">
+                  <div style="width:14px;height:14px;border-radius:50%;background:#2b8a3e;flex-shrink:0;"></div>
+                  <div class="body-sm" style="color:var(--text-main); font-weight:bold;">المرحلة الأولى — مُنجزة ✓</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:1.2rem">
+                  <div style="width:14px;height:14px;border-radius:50%;background:#2b8a3e;flex-shrink:0;"></div>
+                  <div class="body-sm" style="color:var(--text-main); font-weight:bold;">المرحلة الثانية — مُفعَّلة بنجاح ✓</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:1.2rem">
+                  <div style="width:14px;height:14px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
+                  <div class="body-sm">الامتحانات الجزئية — إشراف كامل</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:1.2rem">
+                  <div style="width:14px;height:14px;border-radius:50%;background:var(--deep-pink);flex-shrink:0;"></div>
+                  <div class="body-sm">الامتحانات النهائية — شفافية ودقة</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: FACULTY MANAGEMENT -->
+    <div class="slide">
+      <div style="max-width:1050px;width:100%">
+        <div class="chapter-tag">الفصل السادس</div>
+        <h2 class="slide-title">الكادر التعليمي —<br><span class="gold">الركيزة الأساس</span></h2>
+        <p class="slide-body" style="margin-bottom:3rem;max-width:700px">
+          لا جامعة ناجحة بلا معلمين ممتازين. وهذا ما بنيناه.
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+          <div class="feat-card" style="border-right:4px solid var(--deep-pink); border-top:1px solid var(--glass-border);">
+            <div style="font-size:1.2rem;letter-spacing:4px;color:var(--gold);margin-bottom:1rem;font-weight:900">01</div>
+            <div style="font-family:'Amiri',serif;font-size:1.6rem;color:var(--deep-pink);margin-bottom:.8rem; font-weight:bold;">استيفاء الملفات</div>
+            <div class="body-sm">مراجعة شاملة لملفات جميع الأعضاء واستكمال كل النواقص</div>
+          </div>
+          <div class="feat-card" style="border-right:4px solid var(--deep-pink); border-top:1px solid var(--glass-border);">
+            <div style="font-size:1.2rem;letter-spacing:4px;color:var(--gold);margin-bottom:1rem;font-weight:900">02</div>
+            <div style="font-family:'Amiri',serif;font-size:1.6rem;color:var(--deep-pink);margin-bottom:.8rem; font-weight:bold;">استقطاب الكفاءات</div>
+            <div class="body-sm">تعاقد مع نخبة متخصصة لرفع جودة التعليم إلى مستوى أعلى</div>
+          </div>
+          <div class="feat-card" style="border-right:4px solid var(--deep-pink); border-top:1px solid var(--glass-border);">
+            <div style="font-size:1.2rem;letter-spacing:4px;color:var(--gold);margin-bottom:1rem;font-weight:900">03</div>
+            <div style="font-family:'Amiri',serif;font-size:1.6rem;color:var(--deep-pink);margin-bottom:.8rem; font-weight:bold;">العقود الرسمية</div>
+            <div class="body-sm">توثيق بنماذج وزارة التعليم العالي — حقوق محفوظة للجميع</div>
+          </div>
+          <div class="feat-card" style="border-right:4px solid var(--deep-pink); border-top:1px solid var(--glass-border);">
+            <div style="font-size:1.2rem;letter-spacing:4px;color:var(--gold);margin-bottom:1rem;font-weight:900">04</div>
+            <div style="font-family:'Amiri',serif;font-size:1.6rem;color:var(--deep-pink);margin-bottom:.8rem; font-weight:bold;">متابعة الأداء</div>
+            <div class="body-sm">نماذج نسب إنجاز دورية — الأداء يُقاس ويُوثَّق ويُطوَّر</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: STUDENT AFFAIRS -->
+    <div class="slide">
+      <div style="max-width:1050px;width:100%">
+        <div class="chapter-tag">الفصل السابع · أقوى فصول الصيف</div>
+        <h2 class="slide-title">شؤون الطلبة —<br><span class="gold">من الفوضى إلى الانضباط</span></h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem; margin-top:3rem">
+          <div>
+            <div style="background:rgba(255,255,255,0.7);backdrop-filter:blur(10px);border:1px solid rgba(201, 42, 42, 0.3); border-right: 4px solid #c92a2a; padding:2rem;border-radius:1rem;margin-bottom:1.5rem;box-shadow:var(--glass-shadow)">
+              <div style="font-size:.9rem;letter-spacing:4px;color:#c92a2a;margin-bottom:1rem;font-weight:800"><i class="fas fa-exclamation-triangle"></i> التحدي الذي وجدته</div>
+              <div class="body-sm">أرشيف غير منتظم · أوراق ناقصة · لا نظام واضح · بيانات مبعثرة</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.7);backdrop-filter:blur(10px);border:1px solid rgba(43, 138, 62, 0.3); border-right: 4px solid #2b8a3e; padding:2rem;border-radius:1rem;box-shadow:var(--glass-shadow)">
+              <div style="font-size:.9rem;letter-spacing:4px;color:#2b8a3e;margin-bottom:1rem;font-weight:800"><i class="fas fa-check-circle"></i> ما حدث فعلاً</div>
+              <div class="body-sm">جرد التخصصات · فرز الطلاب · توفير النواقص · بناء نظام من الصفر — بأسرع وقت</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:1.2rem">
+            <div style="background:var(--glass-bg);backdrop-filter:blur(12px);border:1px solid var(--glass-border);padding:1.8rem;border-radius:1rem;box-shadow:var(--glass-shadow)">
+              <div style="display:flex;gap:1rem;align-items:flex-start">
+                <div style="width:12px;height:12px;border-radius:50%;background:var(--deep-pink);margin-top:.4rem;flex-shrink:0;"></div>
+                <div class="body-sm" style="color:var(--deep-pink); font-weight:bold;">نموذج خاص بالجامعة لكل طالب مع الصورة الشخصية</div>
+              </div>
+            </div>
+            <div style="background:var(--glass-bg);backdrop-filter:blur(12px);border:1px solid var(--glass-border);padding:1.8rem;border-radius:1rem;box-shadow:var(--glass-shadow)">
+              <div style="display:flex;gap:1rem;align-items:flex-start">
+                <div style="width:12px;height:12px;border-radius:50%;background:var(--deep-pink);margin-top:.4rem;flex-shrink:0;"></div>
+                <div class="body-sm" style="color:var(--deep-pink); font-weight:bold;">نموذج وزارة التعليم العالي لكافة الطلبة بجميع التخصصات</div>
+              </div>
+            </div>
+            <div style="background:var(--glass-bg);backdrop-filter:blur(12px);border:1px solid var(--glass-border);padding:1.8rem;border-radius:1rem;box-shadow:var(--glass-shadow)">
+              <div style="display:flex;gap:1rem;align-items:flex-start">
+                <div style="width:12px;height:12px;border-radius:50%;background:var(--deep-pink);margin-top:.4rem;flex-shrink:0;"></div>
+                <div class="body-sm" style="color:var(--deep-pink); font-weight:bold;">المسجل العام ↔ إدارة الجامعة ↔ الطالب — حلقة وصل فاعلة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: DEMOGRAPHIC MAP -->
+    <div class="slide">
+      <div style="max-width:1150px;width:100%;text-align:center">
+        <div class="chapter-tag">الفصل الثامن</div>
+        <h2 class="slide-title">التوزيع الديموغرافي<br><span class="gold">لكليات المؤسسة</span></h2>
+        
+        <div class="colleges-wrapper">
+          <!-- Pharmacy -->
+          <div class="college-card">
+            <div class="cc-header">
+              <h4 class="cc-title">كلية الصيدلة</h4>
+              <div class="cc-total"><div class="cc-total-num">499</div><span class="cc-total-lbl">طالب وطالبة</span></div>
+            </div>
+            <div class="cc-gender">
+              <div class="cc-g-item"><strong>196</strong> <span>ذكور</span></div>
+              <div style="width:1px; background:rgba(74, 14, 46, 0.1)"></div>
+              <div class="cc-g-item"><strong>303</strong> <span>إناث</span></div>
+            </div>
+            <div class="cc-details">
+              <div class="cc-d-item"><span>المقيدين</span> <b>274</b></div>
+              <div class="cc-d-item"><span>الموقوفين</span> <b>154</b></div>
+              <div class="cc-d-item"><span>الخريجين</span> <b>43</b></div>
+              <div class="cc-d-item"><span>المنسحبين</span> <b>27</b></div>
+            </div>
+          </div>
+          
+          <!-- Medical Labs -->
+          <div class="college-card">
+            <div class="cc-header">
+              <h4 class="cc-title">كلية المختبرات</h4>
+              <div class="cc-total"><div class="cc-total-num">205</div><span class="cc-total-lbl">طالب وطالبة</span></div>
+            </div>
+            <div class="cc-gender">
+              <div class="cc-g-item"><strong>29</strong> <span>ذكور</span></div>
+              <div style="width:1px; background:rgba(74, 14, 46, 0.1)"></div>
+              <div class="cc-g-item"><strong>176</strong> <span>إناث</span></div>
+            </div>
+            <div class="cc-details">
+              <div class="cc-d-item"><span>المقيدين</span> <b>111</b></div>
+              <div class="cc-d-item"><span>الموقوفين</span> <b>77</b></div>
+              <div class="cc-d-item"><span>المنسحبين</span> <b>15</b></div>
+              <div class="cc-d-item"><span>الغائبين</span> <b>2</b></div>
+            </div>
+          </div>
+          
+          <!-- Admin & Finance -->
+          <div class="college-card">
+            <div class="cc-header">
+              <h4 class="cc-title">إدارة ومالية</h4>
+              <div class="cc-total"><div class="cc-total-num">162</div><span class="cc-total-lbl">طالب وطالبة</span></div>
+            </div>
+            <div class="cc-gender">
+              <div class="cc-g-item"><strong>106</strong> <span>ذكور</span></div>
+              <div style="width:1px; background:rgba(74, 14, 46, 0.1)"></div>
+              <div class="cc-g-item"><strong>56</strong> <span>إناث</span></div>
+            </div>
+            <div class="cc-details">
+              <div class="cc-d-item"><span>المقيدين</span> <b>24</b></div>
+              <div class="cc-d-item"><span>الموقوفين</span> <b>102</b></div>
+              <div class="cc-d-item"><span>الخريجين</span> <b>27</b></div>
+              <div class="cc-d-item"><span>المنسحبين</span> <b>9</b></div>
+            </div>
+          </div>
+          
+          <!-- IT -->
+          <div class="college-card">
+            <div class="cc-header">
+              <h4 class="cc-title">تقنية المعلومات</h4>
+              <div class="cc-total"><div class="cc-total-num">59</div><span class="cc-total-lbl">طالب وطالبة</span></div>
+            </div>
+            <div class="cc-gender">
+              <div class="cc-g-item"><strong>36</strong> <span>ذكور</span></div>
+              <div style="width:1px; background:rgba(74, 14, 46, 0.1)"></div>
+              <div class="cc-g-item"><strong>23</strong> <span>إناث</span></div>
+            </div>
+            <div class="cc-details">
+              <div class="cc-d-item"><span>المقيدين</span> <b>9</b></div>
+              <div class="cc-d-item"><span>الموقوفين</span> <b>21</b></div>
+              <div class="cc-d-item"><span>الخريجين</span> <b>26</b></div>
+              <div class="cc-d-item"><span>المنسحبين</span> <b>3</b></div>
+            </div>
+          </div>
+          
+          <!-- Nursing -->
+          <div class="college-card">
+            <div class="cc-header">
+              <h4 class="cc-title">كلية التمريض</h4>
+              <div class="cc-total"><div class="cc-total-num">35</div><span class="cc-total-lbl">طالب وطالبة</span></div>
+            </div>
+            <div class="cc-gender">
+              <div class="cc-g-item"><strong>12</strong> <span>ذكور</span></div>
+              <div style="width:1px; background:rgba(74, 14, 46, 0.1)"></div>
+              <div class="cc-g-item"><strong>23</strong> <span>إناث</span></div>
+            </div>
+            <div class="cc-details">
+              <div class="cc-d-item"><span>المقيدين</span> <b>15</b></div>
+              <div class="cc-d-item"><span>الموقوفين</span> <b>14</b></div>
+              <div class="cc-d-item"><span>الخريجين</span> <b>5</b></div>
+              <div class="cc-d-item"><span>المنسحبين</span> <b>1</b></div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: FINANCIAL SYSTEM -->
+    <div class="slide">
+      <div style="max-width:1150px;width:100%">
+        <div class="chapter-tag">الفصل التاسع · إنجاز 2026</div>
+        <h2 class="slide-title">النظام المالي المدمج — <span class="gold">التحكم اللحظي</span></h2>
+        
+        <!-- Financial Modules Grid -->
+        <div class="fin-grid">
+          <div class="fin-stat">
+            <span class="icon"><i class="fas fa-file-invoice-dollar"></i></span>
+            <span class="lbl">الإيرادات والمقبوضات</span>
+            <span class="sub">إيصالات إلكترونية وديون</span>
+          </div>
+          <div class="fin-stat">
+            <span class="icon"><i class="fas fa-money-check-alt"></i></span>
+            <span class="lbl">المصروفات والمدفوعات</span>
+            <span class="sub">رواتب، فواتير ومعدات</span>
+          </div>
+          <div class="fin-stat">
+            <span class="icon"><i class="fas fa-book"></i></span>
+            <span class="lbl">دفتر الأستاذ العام (GL)</span>
+            <span class="sub">السجل المركزي للحركات</span>
+          </div>
+          <div class="fin-stat">
+            <span class="icon"><i class="fas fa-chart-line"></i></span>
+            <span class="lbl">الخزينة والتقارير</span>
+            <span class="sub">سيولة وأرباح بضغطة زر</span>
+          </div>
+        </div>
+
+        <!-- Financial Panels -->
+        <div class="fin-panels">
+          
+          <!-- Workflow Panel -->
+          <div class="fin-panel">
+            <h3 class="fin-panel-title">مسار الطالب المالي <span style="font-size:0.8rem; color:var(--text-muted)">(مثال تطبيقي)</span></h3>
+            <div class="fin-timeline">
+              <div class="fin-step">
+                <strong>1. التسجيل (المديونية)</strong>
+                <span>يُنشئ النظام كشف حساب مالي تلقائياً، ويُسجل إجمالي رسوم الفصل. يصبح الطالب "مديناً".</span>
+              </div>
+              <div class="fin-step">
+                <strong>2. السداد (التحديث اللحظي)</strong>
+                <span>يدفع الطالب قسطاً للخزينة. يصدر إيصال فوري، تنخفض مديونيته، وترتفع سيولة الجامعة في نفس الثانية.</span>
+              </div>
+              <div class="fin-step">
+                <strong>3. الانعكاس والأتمتة</strong>
+                <span>تُحدث لوحة رئيس الجامعة فوراً. ويقوم النظام الأكاديمي تلقائياً بفك الحجب عن نتيجة الطالب.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Benefits Panel -->
+          <div class="fin-panel">
+            <h3 class="fin-panel-title">القوة الرقابية والمزايا</h3>
+            <ul class="fin-list">
+              <li>
+                <div class="fl-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="fl-content">
+                  <strong>درع ضد التلاعب والاختلاس</strong>
+                  <span>كل حركة مسجلة باسم الموظف بالوقت والتاريخ (Logs)، ولا يمكن حذف إيصال دون ترك أثر.</span>
+                </div>
+              </li>
+              <li>
+                <div class="fl-icon"><i class="fas fa-bullseye"></i></div>
+                <div class="fl-content">
+                  <strong>دقة حسابية (Zero Errors)</strong>
+                  <span>نهاية عهد أخطاء الجمع اليدوي. الحاسوب هو من يحسب، يجمع، ويطرح بدقة مطلقة.</span>
+                </div>
+              </li>
+              <li>
+                <div class="fl-icon"><i class="fas fa-bolt"></i></div>
+                <div class="fl-content">
+                  <strong>تقارير في ثانية واحدة</strong>
+                  <span>بدلاً من أيام الجرد.. كشوفات الحساب، الأرباح، والخسائر تصدر بضغطة زر واحدة.</span>
+                </div>
+              </li>
+              <li>
+                <div class="fl-icon"><i class="fas fa-link"></i></div>
+                <div class="fl-content">
+                  <strong>التكامل الأكاديمي التام</strong>
+                  <span>النظام مرتبط بشؤون الطلبة، فلا يمكن للطالب رؤية نتيجته إلا بتسديد أقساطه.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SLIDE 10: STATS -->
+    <div class="slide">
+      <div style="text-align:center;max-width:1050px;width:100%">
+        <div class="chapter-tag">في الأرقام</div>
+        <h2 class="slide-title" style="margin-bottom:4rem">الحصاد<br><span class="gold">بالأرقام</span></h2>
+        <div class="stats-row">
+          <div class="stat-block">
+            <span class="stat-num" id="n1">0</span>
+            <div class="stat-label">نظام رقمي متكامل</div>
+          </div>
+          <div class="stat-block">
+            <span class="stat-num" id="n2">0</span>
+            <div class="stat-label">مسار حضور مستقل</div>
+          </div>
+          <div class="stat-block">
+            <span class="stat-num" id="n3">0%</span>
+            <div class="stat-label">دقة في احتساب الساعات</div>
+          </div>
+          <div class="stat-block">
+            <span class="stat-num" id="n4">0</span>
+            <div class="stat-label">مساحة عمل مخصصة</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 11: QUOTE -->
+    <div class="slide">
+      <div style="text-align:center">
+        <div class="big-quote glass-card">
+          استغرق الأمر جهداً ووقتاً، لكن بفضل روح التعاون وتوفير جو عمل صحي، لا زال العمل جارياً لتذليل الصعوبات ووضع رؤية جديدة أكثر مهنية وسلاسة في قادم الأيام
+          <div class="quote-src">— مؤسسة المودة التعليمية · صيف 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 12: CLOSING -->
+    <div class="slide">
+      <div class="hero-content glass-card" style="padding: 4rem; border-radius: 2rem;">
+        <div class="hero-eyebrow">النهاية... أو البداية؟</div>
+        <h1 class="hero-title" style="font-size:clamp(3rem,6vw,5.5rem)">المستقبل<br>قيد البناء</h1>
+        <span class="ornament">— ✦ —</span>
+        <p class="hero-sub">
+          ما بنيناه في 2025 ليس وجهة —<br>
+          إنه نقطة انطلاق نحو جامعة رقمية كاملة.
+        </p>
+        <p class="body-sm" style="max-width:550px;margin:2rem auto 0; font-weight:bold; color:var(--deep-pink)">
+          شكراً على الثقة والدعم.
+        </p>
+        <div style="margin-top:3.5rem;border-top:1px solid rgba(212, 175, 55, 0.3);padding-top:2.5rem; position:relative">
+          <div style="position:absolute; top:-1px; left:30%; right:30%; height:2px; background:linear-gradient(90deg, transparent, var(--gold), transparent);"></div>
+          <div style="font-size:.85rem;letter-spacing:6px;color:var(--light-pink); text-transform:uppercase; font-weight:bold;">مؤسسة المودة التعليمية · 2025 — 2026</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- VOICE PANEL -->
+<div id="voice-panel">
+  <div id="vp-inner">
+    <button id="vp-btn" onclick="toggleVoice()">
+      <span id="vp-icon"><i class="fas fa-play"></i></span>
+    </button>
+    <div id="vp-middle">
+      <div id="vp-label">الراوي الذكي</div>
+      <div id="vp-status">اضغط للاستماع</div>
+      <div id="vp-bar-wrap">
+        <div id="vp-progress-bar"><div id="vp-progress-fill"></div></div>
+      </div>
+      <canvas id="vp-wave" width="260" height="36"></canvas>
+    </div>
+    <div id="vp-right">
+      <button id="vp-speed" onclick="cycleSpeed()" title="سرعة الصوت">1×</button>
+      <button id="vp-auto" onclick="toggleAuto()" title="تشغيل تلقائي للصوت">⟳</button>
+    </div>
+  </div>
+  <div id="vp-transcript"></div>
+</div>
+
+<!-- Controls -->
+<div id="controls">
+  <button class="ctrl-btn" onclick="toggleFullscreen()" title="ملء الشاشة"><i class="fas fa-expand"></i></button>
+</div>
+
+<!-- Voice selector popup -->
+<div id="voice-selector">
+  <h4>اختر الصوت</h4>
+  <div id="voice-list"></div>
+</div>
+
+<script>
+// ============================================================
+//   CORE LOGIC - 13 SLIDES, AUTO-ADVANCE, VOICE ENGINE
+// ============================================================
+const TOTAL = 13;
+let current = 0;
+let speaking = false;
+let autoMode = false;
+let currentSpeed = 1;
+let selectedVoiceIdx = -1;
+let voicesReady = [];
+
+// التمرير التلقائي الصامت
+let autoPlayTimer = null;
+const AUTO_PLAY_DELAY = 12000;
+
+function resetAutoPlay() {
+  clearTimeout(autoPlayTimer);
+  if (!speaking && current < TOTAL - 1) {
+    autoPlayTimer = setTimeout(() => {
+      goNext();
+    }, AUTO_PLAY_DELAY);
+  }
+}
+
+const scripts = [
+  `في كل حكاية نجاح... يكون البدء دائماً من مكان صعب.
+مؤسسة المودة التعليمية لم تكن استثناءً.
+هذا العرض ليس مجرد أرقام وإنجازات...
+هذه قصة تحوّل حقيقي.
+من يوم كان فيه كل شيء ورقاً وغير منظم ...
+إلى يوم أصبح فيه كل شيء رقمياً ودقيقاً وإنسانياً.
+تعالوا نسمع الحكاية من البداية.`,
+
+  `تخيّل جامعة كاملة تعتمد على أوراق قد تضيع في أي لحظة.
+حضور يُكتب بخط اليد.
+ورواتب تُحسب بأخطاء.
+ونتائج لا يعلم بها الطالب إلا بعد أسابيع من الانتظار والقلق.
+الأرشيف كان غير منظم حقيقية.
+لا نظام. لا شفافية. لا ثقة.
+هذا كان الواقع... وهذا بالضبط ما قررنا أن نغيّره.`,
+
+  `النظام بدأ بسؤال بسيط...
+كيف نضمن أن كل دقيقة عمل تُوثَّق بدقة مطلقة؟
+الجواب كان بطاقة ذكية بـ QR ديناميكي.
+مسح واحد... وتُسجَّل اللحظة بالثانية.
+للطالب له مساره.
+للموظف له مساره.
+وللمعلم نظام أدق وأكثر تفصيلاً.
+كل محاضرة تُوثَّق على حدة.
+لا غموض. لا تلاعب. فقط حقيقة موثَّقة.`,
+
+  `ولأول مرة في تاريخ المؤسسة...
+أصبح بإمكان أي طالب أن يدخل رقمه الجامعي...
+ويرى درجاته في ثوانٍ معدودة.
+لا انتظار. لا وسيط. لا غموض.
+خطته الدراسية في متناول يده.
+درجاته الأبجدية واضحة أمامه.
+وإذا كانت هناك التزامات مالية...
+يحق للإدارة تعليق النتيجة بضغطة واحدة.
+الشفافية أصبحت عنواناً... لا مجرد شعار.`,
+
+  `ثم جاءت القفزة الكبرى.
+في عام ألفين وستة وعشرين...
+أطلقنا المنصة الجامعية الشاملة.
+منصة سحابية واحدة تضم ثلاثة عوالم.
+عالم الإدارة. عالم المعلم. وعالم الطالب.
+كل منهم في فضائه الخاص.
+وكلهم متصلون بخيط رقمي واحد.
+غرف دردشة أكاديمية. إعلانات رسمية. جداول لحظية.
+بطاقة هوية في الهاتف بدلاً من البلاستيك.
+ومذكرات المعلم بنقرة واحدة.
+هذا هو المستقبل. وقد بدأنا نعيشه اليوم.`,
+
+  `مكتب الدراسة والامتحانات...
+لم يكن مجرد جهاز إداري.
+كان المايسترو الذي صنع إيقاع العام الدراسي بأكمله.
+خطة تفصيلية دقيقة من الصفر.
+مرحلة أولى. ثم مرحلة ثانية مُفعَّلة بنجاح.
+وإشراف كامل على كل امتحان.
+جزئياً كان أم نهائياً.
+شفافية ودقة لا تقبل التنازل.
+هذا ما يعنيه مكتب يؤدي دوره بحق.`,
+
+  `لا جامعة تنجح بلا كادر تعليمي متميز.
+لهذا كان استقطاب الكفاءات أولوية من الدرجة الأولى.
+ملفات مكتملة لكل عضو.
+عقود رسمية بمعايير وزارة التعليم العالي.
+ومتابعة أداء دورية لا تغفل عن تفصيل صغير.
+كل هذا... لضمان أن يُدرِّس الأفضل.
+وأن يُعطَى الأفضل ما يستحقه من تقدير واحترام.`,
+
+  `الفصل الأصعب... كان في شؤون الطلبة.
+التحقت المديرة في فصل الصيف...
+ووجدت أرشيفاً غير منتظم.
+أوراق ناقصة. بيانات مبعثرة. لا نظام واضح.
+ماذا فعلت؟
+جمعت الفريق. وبدأت من الصفر.
+جرد كامل للتخصصات. فرز دقيق للطلاب.
+نموذج خاص بالجامعة لكل طالب مع صورته الشخصية.
+ونموذج وزارة التعليم لكافة التخصصات.
+هذا ما يعنيه الالتزام الحقيقي.`,
+
+  `وبلغة الأرقام التفصيلية، قمنا بحصر شامل لجميع كليات المؤسسة.
+من كلية الصيدلة التي تتصدر بأربعمائة وتسعة وتسعين طالباً،
+مروراً بكليات المختبرات، العلوم الإدارية، تقنية المعلومات، والتمريض.
+إحصائيات دقيقة تفصل بين المقيدين والموقوفين والخريجين، وحتى المنسحبين، ذكوراً وإناثاً.
+كل رقم هنا يمثل طالباً، وكل طالب يمثل مسؤولية،
+وقد وضعنا هذه البيانات تحت مجهر النظام الجديد لضمان عدم ضياع أي ملف أو حق.`,
+
+  `وفي عام ألفين وستة وعشرين، توجنا هذا الصرح بإنجازٍ استثنائي.. النظام المالي المدمج.
+نظام برمجي متصل بالمنصة، يتتبع كل قرش يدخل أو يخرج من المؤسسة.
+وداعاً للدفاتر الورقية، وأخطاء الحسابات.
+دورة العمل أصبحت ذكية جداً: الطالب يسجل فيُقيد عليه الدين تلقائياً.. يدفع قسطه فتُحدث الخزينة وتُفك القيود عن نتيجته في نفس اللحظة.
+صفر أخطاء، حماية تامة من التلاعب عبر سجلات دقيقة لا تُمس، وتقارير لحظية تضع الصحة المالية للجامعة بين يدي الإدارة بضغطة زر.`,
+
+  `الأرقام الإجمالية لا تكذب أبداً.
+نظام رقمي متكامل واحد... يجمع كل شيء.
+ثلاثة مسارات حضور مستقلة لكل فئة.
+دقة مئة بالمئة في احتساب الساعات والرواتب.
+وثلاث مساحات عمل مخصصة لكل مستخدم.
+في عام واحد فقط...
+تحوّلت الجامعة من ورق وغير منظم...
+إلى منظومة رقمية شاملة.`,
+
+  `في لحظات الصدق الحقيقي...
+تقول المؤسسة بكل ثقة واعتزاز:
+استغرق الأمر جهداً ووقتاً.
+لكن بفضل روح التعاون...
+وتوفير بيئة عمل صحية وإنسانية...
+العمل ماضٍ نحو رؤية أكثر مهنية.
+وأعمق إنسانية.
+هذه ليست نهاية المطاف.
+هذه الانطلاقة الحقيقية.`,
+
+  `ما تحقق في عام واحد...
+لا يمكن اختزاله في دقائق.
+لكن يكفي أن نقول...
+كان هناك ورق وغير منظم نظام وشفافية وثقة.
+وغداً...
+هناك جامعة رقمية بالكامل قيد البناء.
+شكراً على ثقتكم.
+وإلى إنجازات أعظم في الأيام القادمة.`
+];
+
+const vpPanel  = document.getElementById('voice-panel');
+const vpBtn    = document.getElementById('vp-btn');
+const vpIcon   = document.getElementById('vp-icon');
+const vpStatus = document.getElementById('vp-status');
+const vpFill   = document.getElementById('vp-progress-fill');
+const vpTrans  = document.getElementById('vp-transcript');
+const vpSpeedBtn = document.getElementById('vp-speed');
+const vpAutoBtn  = document.getElementById('vp-auto');
+const vpWaveCanvas = document.getElementById('vp-wave');
+const vpWaveCtx = vpWaveCanvas.getContext('2d');
+
+let utter = null;
+const speeds = [0.75, 1, 1.1, 1.25];
+const speedLabels = ['0.75×','1×','1.1×','1.25×'];
+let speedIdx = 1;
+let wordTimer = null;
+let waveAnimId = null;
+let wordSpans = [];
+let wordIdx = 0;
+
+function loadVoices() {
+  const all = window.speechSynthesis?.getVoices() || [];
+  const ar = all.filter(v => v.lang.startsWith('ar'));
+  const others = all.filter(v => !v.lang.startsWith('ar'));
+  voicesReady = [...ar, ...others];
+  buildVoiceList();
+  if (selectedVoiceIdx < 0 && ar.length > 0) selectedVoiceIdx = 0;
+}
+
+function buildVoiceList() {
+  const list = document.getElementById('voice-list');
+  if (!list) return;
+  list.innerHTML = '';
+  voicesReady.slice(0, 12).forEach((v, i) => {
+    const row = document.createElement('div');
+    row.className = 'voice-option' + (i === selectedVoiceIdx ? ' selected' : '');
+    row.innerHTML = `<div class="vo-dot"></div><div class="vo-name">${v.name}</div><div class="vo-lang">${v.lang}</div>`;
+    row.onclick = () => { selectedVoiceIdx = i; buildVoiceList(); stopSpeaking(); speakSlide(current); document.getElementById('voice-selector').classList.remove('open'); };
+    list.appendChild(row);
+  });
+}
+
+let audioCtx = null;
+let analyser = null;
+let sourceNode = null;
+let freqData = null;
+let fakePhase = 0;
+
+function startFakeWave() {
+  cancelAnimationFrame(waveAnimId);
+  function draw() {
+    const W = vpWaveCanvas.width, H = vpWaveCanvas.height;
+    vpWaveCtx.clearRect(0, 0, W, H);
+    const bars = 36;
+    const bw = W / bars;
+    for (let i = 0; i < bars; i++) {
+      fakePhase += 0.003;
+      const h = speaking
+        ? (Math.sin(i * 0.4 + fakePhase * 8 + i * 0.2) * 0.5 + 0.5) * (H * 0.7) + 4
+        : 3;
+      const alpha = speaking ? 0.6 + Math.sin(i * 0.3 + fakePhase * 5) * 0.3 : 0.15;
+      vpWaveCtx.fillStyle = `rgba(74, 14, 46,${alpha})`; // Deep Pink wave
+      const x = i * bw + 2;
+      const rh = Math.max(h, 3);
+      vpWaveCtx.beginPath();
+      vpWaveCtx.roundRect(x, (H - rh) / 2, bw - 3, rh, 2);
+      vpWaveCtx.fill();
+    }
+    waveAnimId = requestAnimationFrame(draw);
+  }
+  draw();
+}
+startFakeWave();
+
+function buildTranscript(text) {
+  const words = text.split(/(\s+)/);
+  vpTrans.innerHTML = '';
+  wordSpans = [];
+  words.forEach(tok => {
+    if (/^\s+$/.test(tok)) {
+      vpTrans.appendChild(document.createTextNode(tok));
+    } else {
+      const sp = document.createElement('span');
+      sp.className = 'word';
+      sp.textContent = tok;
+      wordSpans.push(sp);
+      vpTrans.appendChild(sp);
+    }
+  });
+  vpTrans.classList.add('open');
+}
+
+function startWordHighlight(text, rate) {
+  clearInterval(wordTimer);
+  wordIdx = 0;
+  const words = wordSpans.length;
+  if (!words) return;
+  const totalMs = (text.length / 12) * (1000 / rate);
+  const interval = totalMs / words;
+  wordTimer = setInterval(() => {
+    if (wordIdx > 0) wordSpans[wordIdx - 1]?.classList.remove('lit');
+    if (wordIdx < words) {
+      wordSpans[wordIdx]?.classList.add('lit');
+      wordSpans[wordIdx]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      vpFill.style.width = ((wordIdx + 1) / words * 100) + '%';
+      wordIdx++;
+    } else {
+      clearInterval(wordTimer);
+    }
+  }, interval);
+}
+
+function getSelectedVoice() {
+  const all = window.speechSynthesis?.getVoices() || [];
+  const ar = all.filter(v => v.lang.startsWith('ar'));
+  const pool = [...ar, ...all];
+  if (selectedVoiceIdx >= 0 && selectedVoiceIdx < pool.length) return pool[selectedVoiceIdx];
+  return ar[0] || all[0] || null;
+}
+
+function speakSlide(idx) {
+  if (!window.speechSynthesis) {
+    vpStatus.textContent = 'المتصفح لا يدعم الصوت';
+    return;
+  }
+  stopSpeaking();
+
+  const text = scripts[idx];
+  const rate = speeds[speedIdx];
+
+  buildTranscript(text);
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ar-SA';
+  u.rate = rate;
+  u.pitch = 1.05;
+  u.volume = 1;
+
+  const v = getSelectedVoice();
+  if (v) u.voice = v;
+
+  u.onstart = () => {
+    speaking = true;
+    clearTimeout(autoPlayTimer); 
+    
+    vpPanel.classList.add('speaking');
+    vpPanel.classList.remove('loading');
+    vpBtn.classList.add('active');
+    vpBtn.classList.remove('loading-spin');
+    vpIcon.innerHTML = '<i class="fas fa-pause"></i>';
+    vpStatus.textContent = 'جاري السرد...';
+    startWordHighlight(text, rate);
+  };
+
+  u.onend = () => {
+    finishSpeaking();
+    if (autoMode && current < TOTAL - 1) {
+      setTimeout(goNext, 1400);
+    } else {
+      resetAutoPlay(); 
+    }
+  };
+
+  u.onerror = (e) => {
+    finishSpeaking();
+    vpStatus.textContent = 'اضغط للاستماع';
+  };
+
+  u.onboundary = (e) => {
+    if (e.name === 'word' && wordSpans.length) {
+      clearInterval(wordTimer);
+      let charCount = 0;
+      for (let i = 0; i < wordSpans.length; i++) {
+        if (wordSpans[i - 1]) wordSpans[i - 1].classList.remove('lit');
+        charCount += wordSpans[i].textContent.length + 1;
+        if (charCount >= e.charIndex) {
+          wordSpans[i].classList.add('lit');
+          vpFill.style.width = ((i + 1) / wordSpans.length * 100) + '%';
+          break;
+        }
+      }
+    }
+  };
+
+  utter = u;
+  window.speechSynthesis.speak(u);
+
+  const chromeHack = setInterval(() => {
+    if (!speaking) { clearInterval(chromeHack); return; }
+    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+  }, 5000);
+}
+
+function finishSpeaking() {
+  speaking = false;
+  clearInterval(wordTimer);
+  vpPanel.classList.remove('speaking', 'loading');
+  vpBtn.classList.remove('active', 'loading-spin');
+  vpIcon.innerHTML = '<i class="fas fa-play"></i>';
+  vpStatus.textContent = 'انتهى — اضغط للإعادة';
+  vpFill.style.width = '100%';
+  wordSpans.forEach(s => s.classList.remove('lit'));
+  resetAutoPlay(); 
+}
+
+function stopSpeaking() {
+  window.speechSynthesis?.cancel();
+  clearInterval(wordTimer);
+  speaking = false;
+  vpPanel.classList.remove('speaking', 'loading');
+  vpBtn.classList.remove('active', 'loading-spin');
+  vpIcon.innerHTML = '<i class="fas fa-play"></i>';
+  vpFill.style.width = '0%';
+  vpTrans.classList.remove('open');
+  vpStatus.textContent = 'اضغط للاستماع';
+  wordSpans.forEach(s => s.classList.remove('lit'));
+  resetAutoPlay(); 
+}
+
+function toggleVoice() {
+  if (speaking) { stopSpeaking(); }
+  else { speakSlide(current); }
+}
+
+function cycleSpeed() {
+  speedIdx = (speedIdx + 1) % speeds.length;
+  vpSpeedBtn.textContent = speedLabels[speedIdx];
+  if (speaking) { stopSpeaking(); setTimeout(() => speakSlide(current), 100); }
+}
+
+function toggleAuto() {
+  autoMode = !autoMode;
+  vpAutoBtn.classList.toggle('on', autoMode);
+  vpAutoBtn.title = autoMode ? 'إيقاف التشغيل التلقائي للصوت' : 'تشغيل تلقائي للصوت';
+  if (autoMode && !speaking) speakSlide(current);
+}
+
+document.getElementById('vp-label').style.cursor = 'pointer';
+document.getElementById('vp-label').onclick = () => {
+  const vs = document.getElementById('voice-selector');
+  loadVoices();
+  vs.classList.toggle('open');
+};
+
+document.addEventListener('click', e => {
+  const vs = document.getElementById('voice-selector');
+  if (!vs.contains(e.target) && e.target !== document.getElementById('vp-label')) {
+    vs.classList.remove('open');
+  }
+});
+
+if (window.speechSynthesis) {
+  window.speechSynthesis.onvoiceschanged = () => { loadVoices(); };
+  loadVoices();
+}
+
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px'},80);
+});
+
+const slides = document.querySelectorAll('.slide');
+const bgLayer = document.getElementById('bg-layer');
+const counter = document.getElementById('counter');
+const progressFill = document.getElementById('progress-fill');
+
+function goTo(n){
+  if(n<0||n>=TOTAL)return;
+  const prev = slides[current];
+  prev.classList.remove('active');
+  prev.classList.add('slide-exit');
+  setTimeout(()=>prev.classList.remove('slide-exit'),700);
+  current = n;
+  const next = slides[current];
+  next.classList.add('active','slide-enter');
+  setTimeout(()=>next.classList.remove('slide-enter'),1200);
+  
+  counter.textContent = (current+1)+' / '+TOTAL;
+  progressFill.style.width = ((current+1)/TOTAL*100)+'%';
+  
+  stopSpeaking();
+  
+  if(autoMode) setTimeout(()=>speakSlide(current),1000);
+  
+  // شريحة الإحصائيات أصبحت الآن رقم 11 (index 10)
+  if(current===10) animStats();
+  document.body.classList.toggle('wide-bars', current===0||current===TOTAL-1);
+  
+  resetAutoPlay();
+}
+function goNext(){goTo(current+1)}
+function goPrev(){goTo(current-1)}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')goNext();
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')goPrev();
+  if(e.code==='Space'){e.preventDefault();toggleVoice();}
+});
+
+let tx=0;
+document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{
+  const dx=tx-e.changedTouches[0].clientX;
+  if(dx>50)goNext();
+  if(dx<-50)goPrev();
+});
+
+function animStats(){
+  const targets=[1,3,100,3];
+  const ids=['n1','n2','n3','n4'];
+  const suffixes=['','','%',''];
+  ids.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    let v=0; const t=targets[i];
+    const step=()=>{
+      v=Math.min(v+(t/40),t);
+      el.textContent=Math.round(v)+suffixes[i];
+      if(v<t)setTimeout(step,40);
+    };step();
+  });
+}
+
+function toggleFullscreen(){
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+
+function skipIntro(){
+  const ov=document.getElementById('intro-overlay');
+  ov.classList.add('fade');
+  setTimeout(()=>{
+    ov.style.display='none';
+    resetAutoPlay(); 
+  },2000);
+  document.body.classList.remove('wide-bars');
+}
+setTimeout(()=>{
+  document.getElementById('intro-overlay').classList.add('fade');
+  setTimeout(()=>{
+    document.getElementById('intro-overlay').style.display='none';
+    document.body.classList.remove('wide-bars');
+    resetAutoPlay(); 
+  },2000);
+},4000);
+
+window.goNext=goNext;window.goPrev=goPrev;
+window.toggleVoice=toggleVoice;window.toggleAuto=toggleAuto;
+window.cycleSpeed=cycleSpeed;
+window.toggleFullscreen=toggleFullscreen;window.skipIntro=skipIntro;
+</script>
+</body>
+</html>
